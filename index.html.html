@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Chair Yoga Daily — 24-Day Morning Program</title>
+
+  <!-- PWA & iPhone Safari Meta Tags -->
+  <meta name="theme-color" content="#6e8b74" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Chair Yoga" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#f7f4ee',
+            surface: '#ffffff',
+            sage: '#6e8b74',
+            sageDark: '#4f6955',
+            sageSoft: '#e5ece6',
+            ink: '#222824',
+            muted: '#667068',
+            restBg: '#fbf6dc',
+            restBorder: '#e8dc9d',
+          },
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    html, body {
+      background-color: #f7f4ee;
+      color: #222824;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+    .app-shell {
+      min-height: 100dvh;
+      padding-bottom: calc(84px + var(--safe-bottom));
+    }
+    .bottom-nav {
+      padding-bottom: calc(10px + var(--safe-bottom));
+    }
+    .ring-progress {
+      transition: stroke-dashoffset 0.35s ease;
+      transform: rotate(-90deg);
+      transform-origin: 50% 50%;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-cream text-ink font-sans antialiased selection:bg-sageSoft selection:text-sageDark">
+  <div id="app" class="app-shell max-w-md mx-auto flex flex-col">
+    <!-- Top Header -->
+    <header class="sticky top-0 z-20 bg-cream/95 backdrop-blur border-b border-black/5 px-4 pt-4 pb-3">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-sageSoft text-sageDark text-[11px] font-semibold tracking-wide">
+            <span>Every Morning Routine</span>
+            <span>·</span>
+            <span>24 Days</span>
+          </div>
+          <h1 class="text-xl font-bold tracking-tight text-ink mt-1">CHAIR YOGA DAILY</h1>
+        </div>
+        <button
+          id="btnQuickSound"
+          type="button"
+          aria-label="Toggle sound cues"
+          class="p-2.5 rounded-2xl bg-surface border border-black/10 text-ink hover:bg-sageSoft/60 active:scale-95 transition"
+          title="Toggle chime & voice cues"
+        >
+          <svg id="iconSoundOn" class="w-5 h-5 text-sageDark" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Horizontal Day Strip -->
+      <div id="dayStrip" class="mt-3 flex gap-1.5 overflow-x-auto no-scrollbar pb-1" role="tablist" aria-label="Program Days"></div>
+    </header>
+
+    <!-- Main View Container -->
+    <main id="viewContainer" class="flex-1 px-4 pt-4 space-y-4"></main>
+
+    <!-- Toast / Inline Feedback Banner -->
+    <div id="toastBanner" class="fixed top-20 left-1/2 -translate-x-1/2 z-40 pointer-events-none opacity-0 transition-opacity duration-200 max-w-xs w-[90%]">
+      <div class="bg-ink text-white text-xs font-medium px-4 py-2.5 rounded-2xl shadow-lg text-center" id="toastText"></div>
+    </div>
+
+    <!-- Bottom Navigation Bar -->
+    <nav class="bottom-nav fixed bottom-0 left-0 right-0 z-30 bg-surface/95 backdrop-blur border-t border-black/10">
+      <div class="max-w-md mx-auto grid grid-cols-4 px-2 pt-2">
+        <button data-nav="today" class="nav-btn flex flex-col items-center py-1.5 rounded-2xl text-sageDark font-semibold transition" type="button">
+          <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+          </svg>
+          <span class="text-[11px]">Today</span>
+        </button>
+
+        <button data-nav="plan" class="nav-btn flex flex-col items-center py-1.5 rounded-2xl text-muted hover:text-ink transition" type="button">
+          <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+            <line x1="16" y1="2" x2="16" y2="6" />
+            <line x1="8" y1="2" x2="8" y2="6" />
+            <line x1="3" y1="10" x2="21" y2="10" />
+          </svg>
+          <span class="text-[11px]">24-Day Plan</span>
+        </button>
+
+        <button data-nav="streak" class="nav-btn flex flex-col items-center py-1.5 rounded-2xl text-muted hover:text-ink transition" type="button">
+          <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z" />
+          </svg>
+          <span class="text-[11px]">Streak</span>
+        </button>
+
+        <button data-nav="timer" class="nav-btn flex flex-col items-center py-1.5 rounded-2xl text-muted hover:text-ink transition" type="button">
+          <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="13" r="8" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v4l2.5 2.5M9.5 2h5" />
+          </svg>
+          <span class="text-[11px]">Timer</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // Inline PWA Manifest Injection (single-file friendly)
+      // =========================================================================
+      try {
+        const manifest = {
+          name: 'Chair Yoga Daily',
+          short_name: 'Chair Yoga',
+          start_url: '.',
+          display: 'standalone',
+          background_color: '#f7f4ee',
+          theme_color: '#6e8b74',
+          description: '24-day morning chair yoga routine app with guided timer and audio cues.'
+        };
+        const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+        const link = document.createElement('link');
+        link.rel = 'manifest';
+        link.href = URL.createObjectURL(blob);
+        document.head.appendChild(link);
+      } catch (_) {}
+
+      // =========================================================================
+      // SVG Pose Illustration Generator
+      // =========================================================================
+      function poseSvg(variant, sizeClass = 'w-14 h-14') {
+        const chair = `
+          <rect x="34" y="64" width="32" height="6" rx="2" fill="#c49a6c" />
+          <line x1="38" y1="70" x2="36" y2="92" stroke="#9e7447" stroke-width="3.5" stroke-linecap="round" />
+          <line x1="62" y1="70" x2="64" y2="92" stroke="#9e7447" stroke-width="3.5" stroke-linecap="round" />
+          <line x1="64" y1="36" x2="64" y2="70" stroke="#9e7447" stroke-width="4" stroke-linecap="round" />
+        `;
+        const legs = `
+          <path d="M46 64 L32 76 L32 90" fill="none" stroke="#3c434a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M56 64 L44 76 L44 90" fill="none" stroke="#3c434a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+          <ellipse cx="30" cy="91" rx="5" ry="2.5" fill="#9c4a4a" />
+          <ellipse cx="43" cy="91" rx="5" ry="2.5" fill="#9c4a4a" />
+        `;
+
+        let body = '';
+        switch (variant) {
+          case 'stretch_up':
+            body = `
+              <circle cx="52" cy="28" r="7" fill="#e5b899" />
+              <path d="M52 35 L54 64" stroke="#6e8b74" stroke-width="9" stroke-linecap="round" />
+              <path d="M52 40 L44 16" fill="none" stroke="#e5b899" stroke-width="4" stroke-linecap="round" />
+              <path d="M53 40 L60 17" fill="none" stroke="#e5b899" stroke-width="4" stroke-linecap="round" />
+            `;
+            break;
+          case 'fold':
+            body = `
+              <circle cx="32" cy="54" r="7" fill="#e5b899" />
+              <path d="M56 64 Q42 54 34 55" fill="none" stroke="#6e8b74" stroke-width="9" stroke-linecap="round" />
+              <path d="M38 58 L30 78" fill="none" stroke="#e5b899" stroke-width="4" stroke-linecap="round" />
+            `;
+            break;
+          case 'twist':
+            body = `
+              <circle cx="50" cy="30" r="7" fill="#e5b899" />
+              <path d="M52 37 L55 64" stroke="#6e8b74" stroke-width="9" stroke-linecap="round" />
+              <path d="M52 43 L34 48" fill="none" stroke="#e5b899" stroke-width="4" stroke-linecap="round" />
+              <path d="M53 43 L68 38" fill="none" stroke="#e5b899" stroke-width="4" stroke-linecap="round" />
+            `;
+            break;
+          case 'open_chest':
+            body = `
+              <circle cx="50" cy="29" r="7" fill="#e5b899" />
+              <path d="M53 36 L56 64" stroke="#6e8b74" stroke-width="9" stroke-linecap="round" />
+              <path d="M55 43 L70 55" fill="none" stroke="#e5b899" stroke-width="4" stroke-linecap="round" />
+            `;
+            break;
+          case 'reach':
+            body = `
+              <circle cx="50" cy="30" r="7" fill="#e5b899" />
+              <path d="M52 37 L55 64" stroke="#6e8b74" stroke-width="9" stroke-linecap="round" />
+              <path d="M52 42 L26 42" fill="none" stroke="#e5b899" stroke-width="4.5" stroke-linecap="round" />
+            `;
+            break;
+          case 'rest':
+            body = `
+              <circle cx="50" cy="48" r="14" fill="#e5ece6" />
+              <path d="M44 48 L48 52 L56 44" fill="none" stroke="#4f6955" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+            `;
+            break;
+          default: // mountain / meditation
+            body = `
+              <circle cx="50" cy="29" r="7" fill="#e5b899" />
+              <path d="M50 36 L52 64" stroke="#6e8b74" stroke-width="9" stroke-linecap="round" />
+              <path d="M50 42 L39 54 L47 58" fill="none" stroke="#e5b899" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+            `;
+        }
+
+        return `
+          <svg class="${sizeClass} shrink-0" viewBox="0 0 100 100" aria-hidden="true">
+            <circle cx="50" cy="52" r="44" fill="#f2efe8" />
+            ${variant === 'rest' ? '' : chair}
+            ${variant === 'rest' ? '' : legs}
+            ${body}
+          </svg>
+        `;
+      }
+
+      // =========================================================================
+      // 24-Day Chair Yoga Program Data (from original chart)
+      // =========================================================================
+      const PROGRAM_DAYS = [
+        { day: 1, title: 'Gentle Morning Flow', subtitle: 'A gentle morning routine to wake up your body and posture', difficulty: 'Easy', isRest: false, steps: [
+          { name: 'Seated Mountain Pose (Tadasana)', durationSec: 120, pose: 'mountain', cue: 'Sit tall with feet grounded, shoulders relaxed, and crown of head lifted.' },
+          { name: 'Seated Neck Rolls', durationSec: 120, pose: 'twist', cue: 'Slowly roll your ear toward each shoulder with soft, even breaths.' },
+          { name: 'Shoulder Rolls', durationSec: 120, pose: 'open_chest', cue: 'Roll shoulders up, back, and down to release morning tension.' }
+        ]},
+        { day: 2, title: 'Spine & Side Awakening', subtitle: 'Mobilize your spine, wrists, and side ribs', difficulty: 'Easy', isRest: false, steps: [
+          { name: 'Seated Cat-Cow Stretch', durationSec: 150, pose: 'twist', cue: 'Inhale to lift your chest; exhale to gently round your spine.' },
+          { name: 'Wrist Rolls', durationSec: 90, pose: 'mountain', cue: 'Circle both wrists slowly in each direction.' },
+          { name: 'Seated Side Stretch', durationSec: 150, pose: 'stretch_up', cue: 'Reach one arm overhead and lean softly to the opposite side.' }
+        ]},
+        { day: 3, title: 'Forward Fold & Twist', subtitle: 'Release lower-back stiffness and refresh circulation', difficulty: 'Easy', isRest: false, steps: [
+          { name: 'Seated Forward Fold', durationSec: 150, pose: 'fold', cue: 'Hinge at the hips and let your torso drape softly over your thighs.' },
+          { name: 'Seated Spinal Twist (Right & Left)', durationSec: 180, pose: 'twist', cue: 'Rotate gently from your core, switching sides halfway.' },
+          { name: 'Ankle Circles', durationSec: 90, pose: 'mountain', cue: 'Lift one foot slightly and trace slow circles with your ankle.' }
+        ]},
+        { day: 4, title: 'Heart & Neck Release', subtitle: 'Counter desk slouching with gentle chest opening', difficulty: 'Easy', isRest: false, steps: [
+          { name: 'Seated Chest Opener (Hands Behind Back)', durationSec: 180, pose: 'open_chest', cue: 'Clasp hands behind your chair or back and draw shoulder blades together.' },
+          { name: 'Chin-to-Chest Stretch', durationSec: 180, pose: 'fold', cue: 'Lower your chin gently toward your collarbone without pulling.' }
+        ]},
+        { day: 5, title: 'Hip & Knee Mobility', subtitle: 'Ease hip tightness one leg at a time', difficulty: 'Moderate', isRest: false, steps: [
+          { name: 'Seated Figure 4 Stretch (Cross Ankle Over Knee)', durationSec: 210, pose: 'mountain', cue: 'Flex your crossed foot and hinge slightly forward if comfortable.' },
+          { name: 'Seated Knee-to-Chest Hug (One Leg at a Time)', durationSec: 180, pose: 'fold', cue: 'Hug one knee softly toward your chest, then switch sides.' }
+        ]},
+        { day: 6, title: 'Rest & Restore', subtitle: 'Active recovery day — let your body integrate', difficulty: 'Rest', isRest: true, steps: [] },
+        { day: 7, title: 'Breath & Sway Meditation', subtitle: 'Calm your nervous system before the day begins', difficulty: 'Easy', isRest: false, steps: [
+          { name: 'Guided Seated Meditation (5 min)', durationSec: 300, pose: 'rest', cue: 'Close your eyes and notice the natural rise and fall of your breath.' },
+          { name: 'Deep Belly Breathing', durationSec: 120, pose: 'mountain', cue: 'Inhale into your lower ribs for 4 counts; exhale slowly for 6.' },
+          { name: 'Gentle Seated Sway', durationSec: 120, pose: 'stretch_up', cue: 'Sway subtly side to side like reeds in a light breeze.' }
+        ]},
+        { day: 8, title: 'Energizing March & Reach', subtitle: 'Build gentle warmth through legs and arms', difficulty: 'Easy', isRest: false, steps: [
+          { name: 'Seated Marching', durationSec: 150, pose: 'mountain', cue: 'Alternate lifting knees at a steady, comfortable rhythm.' },
+          { name: 'Seated Leg Lifts', durationSec: 120, pose: 'reach', cue: 'Extend one leg straight out, hold briefly, and lower with control.' },
+          { name: 'Seated Arm Circles', durationSec: 120, pose: 'stretch_up', cue: 'Draw small to medium circles with your arms, then reverse.' }
+        ]},
+        { day: 9, title: 'Mindful Morning Stillness', subtitle: 'Grounded breathing and gentle swaying', difficulty: 'Easy', isRest: false, steps: [
+          { name: 'Guided Seated Meditation (5 min)', durationSec: 300, pose: 'rest', cue: 'Soften your jaw, brow, and shoulders with each exhale.' },
+          { name: 'Deep Belly Breathing', durationSec: 120, pose: 'mountain', cue: 'Keep your posture upright yet effortless.' },
+          { name: 'Gentle Seated Sway', durationSec: 120, pose: 'twist', cue: 'Move slowly within a pain-free range.' }
+        ]},
+        { day: 10, title: 'Rest & Restore', subtitle: 'Scheduled rest day — hydrate and rest', difficulty: 'Rest', isRest: true, steps: [] },
+        { day: 11, title: 'Core & Crossbody Flow', subtitle: 'Gentle rotational warmth and upper-body stretch', difficulty: 'Moderate', isRest: false, steps: [
+          { name: 'Seated Bicycle (Slow Knee Lifts)', durationSec: 210, pose: 'twist', cue: 'Bring opposite elbow toward lifted knee slowly with control.' },
+          { name: 'Seated Crossbody Arm Stretch', durationSec: 180, pose: 'reach', cue: 'Draw one arm across your chest and breathe into the shoulder.' }
+        ]},
+        { day: 12, title: 'Extension & Twist', subtitle: 'Lengthen quads, spine, and overhead reach', difficulty: 'Moderate', isRest: false, steps: [
+          { name: 'Seated Knee Extension', durationSec: 120, pose: 'reach', cue: 'Engage your thigh gently as you straighten each leg.' },
+          { name: 'Seated Elbow-to-Knee Twist', durationSec: 150, pose: 'twist', cue: 'Keep your hips anchored in the chair as you twist.' },
+          { name: 'Seated Overhead Arm Reach', durationSec: 120, pose: 'stretch_up', cue: 'Reach up through your fingertips without shrugging your ears.' }
+        ]},
+        { day: 13, title: 'Chair Plank & Glute Focus', subtitle: 'Steady postural strength from your seat', difficulty: 'Moderate', isRest: false, steps: [
+          { name: 'Seated Chair Plank (Hands on Thighs, Lean Forward)', durationSec: 210, pose: 'fold', cue: 'Engage your core and keep a long line from head to tailbone.' },
+          { name: 'Seated Glute Squeeze', durationSec: 180, pose: 'mountain', cue: 'Gently squeeze glutes for 5 seconds, release, and repeat.' }
+        ]},
+        { day: 14, title: 'Full Seated Flow', subtitle: 'Combine side stretch, twist, and forward fold', difficulty: 'Moderate', isRest: false, steps: [
+          { name: 'Full Seated Flow (Side Stretch, Twist, Forward Fold)', durationSec: 240, pose: 'twist', cue: 'Link each transition smoothly to your breath.' },
+          { name: 'Seated Chest Expansion', durationSec: 180, pose: 'open_chest', cue: 'Open across the collarbone and take three slow sighs.' }
+        ]},
+        { day: 15, title: 'Rest & Restore', subtitle: 'Mid-program rest day — enjoy a calm morning', difficulty: 'Rest', isRest: true, steps: [] },
+        { day: 16, title: 'Seated Sun Salutation', subtitle: 'Uplifting morning sequence from head to toe', difficulty: 'Moderate', isRest: false, steps: [
+          { name: 'Seated Sun Salutation Flow (Arms Up, Fold)', durationSec: 180, pose: 'stretch_up', cue: 'Sweep arms overhead on inhale; fold softly on exhale.' },
+          { name: 'Seated Calf Raises', durationSec: 120, pose: 'mountain', cue: 'Lift heels off the floor together, then lower slowly.' },
+          { name: 'Seated Toe Taps', durationSec: 120, pose: 'fold', cue: 'Lift toes while keeping heels planted to wake up shins.' }
+        ]},
+        { day: 17, title: 'Flow & Chest Release', subtitle: 'Full-body seated flow with posture reset', difficulty: 'Moderate', isRest: false, steps: [
+          { name: 'Full Seated Flow (Side Stretch, Twist, Forward Fold)', durationSec: 240, pose: 'fold', cue: 'Move unrushed and stay anchored through both sit bones.' },
+          { name: 'Seated Chest Expansion', durationSec: 180, pose: 'open_chest', cue: 'Draw elbows slightly back and lift your sternum.' }
+        ]},
+        { day: 18, title: 'Calm Reset Meditation', subtitle: 'Quiet breathwork and gentle swaying', difficulty: 'Easy', isRest: false, steps: [
+          { name: 'Guided Seated Meditation (5 min)', durationSec: 300, pose: 'rest', cue: 'Set a simple intention for the rest of your day.' },
+          { name: 'Deep Belly Breathing', durationSec: 120, pose: 'mountain', cue: 'Let each exhale be slightly longer than your inhale.' },
+          { name: 'Gentle Seated Sway', durationSec: 120, pose: 'reach', cue: 'Keep movements fluid and feather-light.' }
+        ]},
+        { day: 19, title: 'Cat-Cow & Side Open', subtitle: 'Spine articulation and lateral release', difficulty: 'Easy', isRest: false, steps: [
+          { name: 'Seated Cat-Cow Stretch', durationSec: 180, pose: 'twist', cue: 'Wave your spine smoothly between flexion and extension.' },
+          { name: 'Wild Rolls & Seated Side Stretch', durationSec: 210, pose: 'stretch_up', cue: 'Trace generous, gentle arcs with your ribs and arms.' }
+        ]},
+        { day: 20, title: 'Rest & Restore', subtitle: 'Fourth rest day — recharge for the final stretch', difficulty: 'Rest', isRest: true, steps: [] },
+        { day: 21, title: 'Flow & Expansion', subtitle: 'Fluid seated flow with deep chest opening', difficulty: 'Moderate', isRest: false, steps: [
+          { name: 'Full Seated Flow (Side Stretch, Twist, Forward Fold)', durationSec: 240, pose: 'twist', cue: 'Stay steady in your breath through every transition.' },
+          { name: 'Seated Chest Expansion', durationSec: 180, pose: 'open_chest', cue: 'Unclench shoulders and breathe into your heart center.' }
+        ]},
+        { day: 22, title: 'Bicycle & Crossbody', subtitle: 'Core stability and upper-back relief', difficulty: 'Moderate', isRest: false, steps: [
+          { name: 'Seated Bicycle (Slow Knee Lifts)', durationSec: 210, pose: 'twist', cue: 'Focus on control rather than speed.' },
+          { name: 'Seated Crossbody Arm Stretch', durationSec: 180, pose: 'reach', cue: 'Relax your neck while gently stretching each shoulder.' }
+        ]},
+        { day: 23, title: 'Posture & Neck Tune-Up', subtitle: 'Classic grounding poses near the finish line', difficulty: 'Easy', isRest: false, steps: [
+          { name: 'Seated Mountain Pose (Tadasana)', durationSec: 120, pose: 'mountain', cue: 'Feel your tall, supported alignment.' },
+          { name: 'Seated Neck Rolls', durationSec: 120, pose: 'twist', cue: 'Keep your jaw soft and movements slow.' },
+          { name: 'Shoulder Rolls', durationSec: 120, pose: 'open_chest', cue: 'Drop your shoulders away from your ears.' }
+        ]},
+        { day: 24, title: 'Finale Strength & Flow', subtitle: 'Celebrate 24 days of consistent mornings', difficulty: 'Moderate', isRest: false, steps: [
+          { name: 'Seated Chair Plank (Hands on Thighs, Lean Forward)', durationSec: 210, pose: 'fold', cue: 'Hold steady with quiet, controlled breathing.' },
+          { name: 'Seated Glute Squeeze', durationSec: 180, pose: 'mountain', cue: 'Finish strong and grounded in your chair.' }
+        ]}
+      ];
+
+      // =========================================================================
+      // Persistence & App State
+      // =========================================================================
+      const STORAGE_KEY = 'chair_yoga_daily_state_v1';
+
+      const defaultState = {
+        activeTab: 'today',
+        selectedDay: 1,
+        completedDays: [], // array of day numbers
+        soundEnabled: true,
+        voiceEnabled: true,
+        customStepDurationSec: null // null = use routine step durations
+      };
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return { ...defaultState };
+          const parsed = JSON.parse(raw);
+          return {
+            ...defaultState,
+            ...parsed,
+            completedDays: Array.isArray(parsed.completedDays) ? parsed.completedDays : []
+          };
+        } catch (_) {
+          return { ...defaultState };
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (_) {}
+      }
+
+      const state = loadState();
+
+      // Timer runtime state
+      const timer = {
+        dayNum: state.selectedDay,
+        stepIndex: 0,
+        remainingSec: 0,
+        running: false,
+        intervalId: null
+      };
+
+      function getDayData(dayNum) {
+        return PROGRAM_DAYS.find(d => d.day === dayNum) || PROGRAM_DAYS[0];
+      }
+
+      function getStepDuration(step) {
+        return state.customStepDurationSec ? state.customStepDurationSec : step.durationSec;
+      }
+
+      function formatMinutesLabel(dayData) {
+        if (dayData.isRest) return 'Rest Day';
+        const totalSec = dayData.steps.reduce((acc, s) => acc + getStepDuration(s), 0);
+        const mins = Math.max(1, Math.round(totalSec / 60));
+        return `${mins} mins`;
+      }
+
+      function formatClock(sec) {
+        const s = Math.max(0, Math.floor(sec));
+        const m = Math.floor(s / 60);
+        const r = s % 60;
+        return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+      }
+
+      // =========================================================================
+      // Audio & Speech Cues
+      // =========================================================================
+      let audioCtx = null;
+      function playChime() {
+        if (!state.soundEnabled) return;
+        try {
+          const AudioContext = window.AudioContext || window.webkitAudioContext;
+          if (!audioCtx) audioCtx = new AudioContext();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+
+          const now = audioCtx.currentTime;
+          const freqs = [528, 792];
+          freqs.forEach((f, idx) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(f, now + idx * 0.12);
+            gain.gain.setValueAtTime(0.001, now + idx * 0.12);
+            gain.gain.exponentialRampToValueAtTime(0.08, now + idx * 0.12 + 0.04);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.12 + 1.1);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + idx * 0.12);
+            osc.stop(now + idx * 0.12 + 1.15);
+          });
+        } catch (_) {}
+      }
+
+      function speakCue(text) {
+        if (!state.soundEnabled || !state.voiceEnabled) return;
+        try {
+          if ('speechSynthesis' in window) {
+            window.speechSynthesis.cancel();
+            const utter = new SpeechSynthesisUtterance(text);
+            utter.rate = 0.96;
+            utter.pitch = 1.0;
+            window.speechSynthesis.speak(utter);
+          }
+        } catch (_) {}
+      }
+
+      function showToast(message) {
+        const banner = document.getElementById('toastBanner');
+        const textEl = document.getElementById('toastText');
+        textEl.textContent = message;
+        banner.classList.remove('opacity-0');
+        banner.classList.add('opacity-100');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => {
+          banner.classList.remove('opacity-100');
+          banner.classList.add('opacity-0');
+        }, 2200);
+      }
+
+      // =========================================================================
+      // Streak & Progress Calculations
+      // =========================================================================
+      function computeStreak() {
+        const set = new Set(state.completedDays);
+        // Check consecutive completed days ending at highest completed day or selectedDay
+        let streak = 0;
+        const anchor = state.completedDays.length ? Math.max(...state.completedDays) : 0;
+        for (let d = anchor; d >= 1; d--) {
+          const dayObj = getDayData(d);
+          if (set.has(d) || dayObj.isRest) {
+            if (set.has(d)) streak++;
+          } else {
+            break;
+          }
+        }
+        return streak;
+      }
+
+      function markDayCompleted(dayNum) {
+        if (!state.completedDays.includes(dayNum)) {
+          state.completedDays.push(dayNum);
+          state.completedDays.sort((a, b) => a - b);
+          saveState();
+          showToast(`Day ${dayNum} marked complete!`);
+        }
+      }
+
+      function toggleDayCompleted(dayNum) {
+        const idx = state.completedDays.indexOf(dayNum);
+        if (idx >= 0) {
+          state.completedDays.splice(idx, 1);
+          showToast(`Day ${dayNum} unmarked`);
+        } else {
+          state.completedDays.push(dayNum);
+          state.completedDays.sort((a, b) => a - b);
+          playChime();
+          showToast(`Day ${dayNum} completed!`);
+        }
+        saveState();
+        render();
+      }
+
+      // =========================================================================
+      // Timer Controls
+      // =========================================================================
+      function loadTimerForDay(dayNum, autoStart = false) {
+        stopTimerInterval();
+        const data = getDayData(dayNum);
+        timer.dayNum = dayNum;
+        timer.stepIndex = 0;
+        timer.running = false;
+        if (data.isRest || !data.steps.length) {
+          timer.remainingSec = 0;
+          render();
+          return;
+        }
+        timer.remainingSec = getStepDuration(data.steps[0]);
+        if (autoStart) {
+          startTimer();
+        } else {
+          render();
+        }
+      }
+
+      function stopTimerInterval() {
+        if (timer.intervalId) {
+          clearInterval(timer.intervalId);
+          timer.intervalId = null;
+        }
+        timer.running = false;
+      }
+
+      function startTimer() {
+        const data = getDayData(timer.dayNum);
+        if (data.isRest || !data.steps.length) return;
+        if (timer.remainingSec <= 0) {
+          timer.remainingSec = getStepDuration(data.steps[timer.stepIndex] || data.steps[0]);
+        }
+        stopTimerInterval();
+        timer.running = true;
+        playChime();
+        const currentStep = data.steps[timer.stepIndex];
+        speakCue(`${currentStep.name}. ${currentStep.cue}`);
+
+        timer.intervalId = setInterval(() => {
+          if (!timer.running) return;
+          if (timer.remainingSec > 1) {
+            timer.remainingSec -= 1;
+            updateTimerDomOnly();
+          } else {
+            // Advance to next step
+            if (timer.stepIndex + 1 < data.steps.length) {
+              timer.stepIndex += 1;
+              timer.remainingSec = getStepDuration(data.steps[timer.stepIndex]);
+              playChime();
+              const nextStep = data.steps[timer.stepIndex];
+              speakCue(`Next: ${nextStep.name}. ${nextStep.cue}`);
+              render();
+            } else {
+              stopTimerInterval();
+              timer.remainingSec = 0;
+              markDayCompleted(timer.dayNum);
+              playChime();
+              speakCue(`Morning routine complete. Great job on Day ${timer.dayNum}.`);
+              render();
+            }
+          }
+        }, 1000);
+
+        render();
+      }
+
+      function pauseTimer() {
+        stopTimerInterval();
+        try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (_) {}
+        render();
+      }
+
+      function stepTimer(delta) {
+        const data = getDayData(timer.dayNum);
+        if (data.isRest || !data.steps.length) return;
+        const nextIdx = Math.min(Math.max(0, timer.stepIndex + delta), data.steps.length - 1);
+        timer.stepIndex = nextIdx;
+        timer.remainingSec = getStepDuration(data.steps[nextIdx]);
+        playChime();
+        speakCue(data.steps[nextIdx].name);
+        render();
+      }
+
+      function resetTimer() {
+        const data = getDayData(timer.dayNum);
+        stopTimerInterval();
+        timer.stepIndex = 0;
+        timer.remainingSec = data.isRest ? 0 : getStepDuration(data.steps[0]);
+        render();
+      }
+
+      function updateTimerDomOnly() {
+        const clockEl = document.getElementById('timerClock');
+        const ringEl = document.getElementById('timerRing');
+        const data = getDayData(timer.dayNum);
+        const step = data.steps && data.steps[timer.stepIndex];
+        if (clockEl) clockEl.textContent = formatClock(timer.remainingSec);
+        if (ringEl && step) {
+          const total = Math.max(1, getStepDuration(step));
+          const frac = timer.remainingSec / total;
+          const circumference = 2 * Math.PI * 66;
+          ringEl.style.strokeDashoffset = String(circumference * (1 - frac));
+        }
+      }
+
+      // =========================================================================
+      // Render Views
+      // =========================================================================
+      function renderDayStrip() {
+        const strip = document.getElementById('dayStrip');
+        strip.innerHTML = PROGRAM_DAYS.map(d => {
+          const isSelected = d.day === state.selectedDay;
+          const isDone = state.completedDays.includes(d.day);
+          const classes = isSelected
+            ? 'bg-sage text-white border-sage shadow-sm'
+            : d.isRest
+              ? 'bg-restBg text-ink border-restBorder'
+              : 'bg-surface text-ink border-black/10 hover:bg-sageSoft/60';
+          return `
+            <button
+              type="button"
+              data-select-day="${d.day}"
+              class="shrink-0 w-12 py-1.5 px-1 rounded-xl border text-center transition active:scale-95 ${classes}"
+            >
+              <div class="text-[9px] font-medium uppercase opacity-80">Day</div>
+              <div class="text-xs font-bold leading-tight flex items-center justify-center gap-0.5">
+                <span>${d.day}</span>
+                ${isDone ? '<span class="text-[10px]">✓</span>' : ''}
+              </div>
+              ${d.isRest ? '<div class="text-[8px] font-semibold opacity-75">REST</div>' : ''}
+            </button>
+          `;
+        }).join('');
+
+        strip.querySelectorAll('[data-select-day]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const dayNum = Number(btn.getAttribute('data-select-day'));
+            state.selectedDay = dayNum;
+            saveState();
+            loadTimerForDay(dayNum, false);
+            render();
+          });
+        });
+      }
+
+      function renderTodayView(container) {
+        const data = getDayData(state.selectedDay);
+        const isDone = state.completedDays.includes(data.day);
+        const durationLabel = formatMinutesLabel(data);
+
+        if (data.isRest) {
+          container.innerHTML = `
+            <section class="bg-restBg border border-restBorder rounded-3xl p-5 text-center shadow-sm">
+              <div class="flex justify-center mb-2">${poseSvg('rest', 'w-20 h-20')}</div>
+              <span class="inline-block px-3 py-1 rounded-full bg-white/80 text-ink text-xs font-semibold">Day ${data.day} · Rest Day</span>
+              <h2 class="text-xl font-bold mt-2">${data.title}</h2>
+              <p class="text-sm text-muted mt-1">${data.subtitle}</p>
+              <div class="mt-4 flex gap-2 justify-center">
+                <button id="btnToggleComplete" type="button" class="px-5 py-3 rounded-2xl font-semibold text-sm transition ${isDone ? 'bg-sageSoft text-sageDark' : 'bg-sage text-white hover:bg-sageDark'}">
+                  ${isDone ? '✓ Rest Day Completed' : 'Mark Rest Day Complete'}
+                </button>
+              </div>
+            </section>
+          `;
+          document.getElementById('btnToggleComplete').addEventListener('click', () => toggleDayCompleted(data.day));
+          return;
+        }
+
+        const heroStep = data.steps[0];
+        container.innerHTML = `
+          <section class="bg-surface rounded-3xl border border-black/10 overflow-hidden shadow-sm">
+            <div class="p-4 pb-3 flex items-center justify-between gap-2">
+              <div>
+                <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-sageSoft text-sageDark text-[11px] font-semibold">
+                  <span>DAY ${data.day}</span>
+                  <span>·</span>
+                  <span>${durationLabel.toUpperCase()}</span>
+                  <span>·</span>
+                  <span>${data.difficulty.toUpperCase()}</span>
+                </div>
+                <h2 class="text-lg font-bold mt-1.5">${data.title}</h2>
+                <p class="text-xs text-muted mt-0.5">${data.subtitle}</p>
+              </div>
+              ${isDone ? '<span class="px-2.5 py-1 rounded-full bg-sageSoft text-sageDark text-xs font-semibold shrink-0">✓ Done</span>' : ''}
+            </div>
+
+            <div class="mx-4 mb-3 rounded-2xl bg-cream border border-black/5 p-4 flex items-center gap-4">
+              ${poseSvg(heroStep.pose, 'w-20 h-20')}
+              <div class="min-w-0">
+                <div class="text-[11px] font-semibold uppercase tracking-wide text-sageDark">Starting Pose</div>
+                <div class="text-sm font-bold text-ink truncate">${heroStep.name}</div>
+                <p class="text-xs text-muted mt-0.5 line-clamp-2">${heroStep.cue}</p>
+              </div>
+            </div>
+
+            <div class="px-4 pb-4 space-y-2">
+              <button id="btnStartRoutine" type="button" class="w-full py-3.5 rounded-2xl bg-sage hover:bg-sageDark active:scale-[0.99] text-white font-semibold text-sm tracking-wide shadow-sm transition">
+                START MORNING ROUTINE
+              </button>
+              <button id="btnToggleComplete" type="button" class="w-full py-2.5 rounded-2xl border border-black/10 text-xs font-semibold ${isDone ? 'bg-sageSoft text-sageDark' : 'bg-cream text-muted hover:text-ink'} transition">
+                ${isDone ? '✓ Completed (Tap to Undo)' : 'Mark Day as Completed'}
+              </button>
+            </div>
+          </section>
+
+          <section class="space-y-2.5">
+            <div class="flex items-center justify-between px-1">
+              <h3 class="text-sm font-bold text-ink">Routine Steps (${data.steps.length})</h3>
+              <span class="text-xs text-muted">${durationLabel} total</span>
+            </div>
+            ${data.steps.map((step, idx) => `
+              <div class="bg-surface rounded-2xl border border-black/10 p-3 flex items-center gap-3">
+                ${poseSvg(step.pose, 'w-14 h-14')}
+                <div class="flex-1 min-w-0">
+                  <div class="text-sm font-semibold text-ink">${idx + 1}. ${step.name}</div>
+                  <div class="text-xs text-muted mt-0.5">${step.cue}</div>
+                </div>
+                <span class="text-xs font-semibold text-sageDark bg-sageSoft px-2.5 py-1 rounded-full shrink-0">
+                  ${Math.max(1, Math.round(getStepDuration(step) / 60))} min
+                </span>
+              </div>
+            `).join('')}
+          </section>
+        `;
+
+        document.getElementById('btnStartRoutine').addEventListener('click', () => {
+          state.activeTab = 'timer';
+          saveState();
+          loadTimerForDay(data.day, true);
+          render();
+        });
+
+        document.getElementById('btnToggleComplete').addEventListener('click', () => {
+          toggleDayCompleted(data.day);
+        });
+      }
+
+      function renderPlanView(container) {
+        const doneCount = state.completedDays.length;
+        container.innerHTML = `
+          <section class="bg-surface rounded-3xl border border-black/10 p-4 shadow-sm">
+            <div class="flex items-center justify-between">
+              <div>
+                <h2 class="text-base font-bold">24-Day Program Grid</h2>
+                <p class="text-xs text-muted">Tap any day to preview or start its morning routine</p>
+              </div>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-sageSoft text-sageDark">${doneCount}/24</span>
+            </div>
+
+            <div class="grid grid-cols-4 gap-2 mt-4">
+              ${PROGRAM_DAYS.map(d => {
+                const isDone = state.completedDays.includes(d.day);
+                const isSelected = state.selectedDay === d.day;
+                const base = d.isRest
+                  ? 'bg-restBg border-restBorder text-ink'
+                  : 'bg-cream border-black/10 text-ink hover:bg-sageSoft/50';
+                const ring = isSelected ? 'ring-2 ring-sage' : '';
+                return `
+                  <button
+                    type="button"
+                    data-plan-day="${d.day}"
+                    class="rounded-2xl border p-2.5 text-left transition active:scale-95 ${base} ${ring}"
+                  >
+                    <div class="flex items-center justify-between">
+                      <span class="text-xs font-bold">Day ${d.day}</span>
+                      ${isDone ? '<span class="text-sageDark font-bold text-xs">✓</span>' : ''}
+                    </div>
+                    <div class="text-[10px] text-muted mt-1 truncate">
+                      ${d.isRest ? 'REST DAY' : formatMinutesLabel(d)}
+                    </div>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </section>
+        `;
+
+        container.querySelectorAll('[data-plan-day]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const dayNum = Number(btn.getAttribute('data-plan-day'));
+            state.selectedDay = dayNum;
+            state.activeTab = 'today';
+            saveState();
+            loadTimerForDay(dayNum, false);
+            render();
+          });
+        });
+      }
+
+      function renderStreakView(container) {
+        const streak = computeStreak();
+        const completed = state.completedDays.length;
+        const pct = Math.round((completed / 24) * 100);
+
+        container.innerHTML = `
+          <section class="grid grid-cols-3 gap-2.5">
+            <div class="bg-surface rounded-2xl border border-black/10 p-3.5 text-center shadow-sm">
+              <div class="text-2xl font-bold text-sageDark">${streak}</div>
+              <div class="text-[11px] text-muted mt-0.5">Day Streak</div>
+            </div>
+            <div class="bg-surface rounded-2xl border border-black/10 p-3.5 text-center shadow-sm">
+              <div class="text-2xl font-bold text-ink">${completed}</div>
+              <div class="text-[11px] text-muted mt-0.5">Completed</div>
+            </div>
+            <div class="bg-surface rounded-2xl border border-black/10 p-3.5 text-center shadow-sm">
+              <div class="text-2xl font-bold text-ink">${pct}%</div>
+              <div class="text-[11px] text-muted mt-0.5">Program</div>
+            </div>
+          </section>
+
+          <section class="bg-surface rounded-3xl border border-black/10 p-4 shadow-sm space-y-3">
+            <div class="flex items-center justify-between text-xs font-semibold">
+              <span>Overall Progress</span>
+              <span class="text-sageDark">${completed} of 24 days</span>
+            </div>
+            <div class="w-full h-3 rounded-full bg-cream overflow-hidden border border-black/5">
+              <div class="h-full bg-sage rounded-full transition-all duration-300" style="width:${pct}%"></div>
+            </div>
+
+            <div class="pt-2 flex items-center justify-between border-t border-black/5">
+              <div>
+                <div class="text-sm font-semibold">Voice Guidance</div>
+                <div class="text-xs text-muted">Speak pose names & cues during timer</div>
+              </div>
+              <button id="btnToggleVoice" type="button" class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition ${state.voiceEnabled ? 'bg-sage text-white' : 'bg-cream text-muted border border-black/10'}">
+                ${state.voiceEnabled ? 'On' : 'Off'}
+              </button>
+            </div>
+
+            <div class="pt-2 flex items-center justify-between border-t border-black/5">
+              <div>
+                <div class="text-sm font-semibold">Reset Progress</div>
+                <div class="text-xs text-muted">Clear all completed days & streak</div>
+              </div>
+              <button id="btnResetProgress" type="button" class="px-3.5 py-1.5 rounded-xl bg-cream hover:bg-red-50 text-red-700 border border-red-200 text-xs font-semibold transition">
+                Reset
+              </button>
+            </div>
+          </section>
+
+          <section class="bg-sageSoft/70 border border-sage/20 rounded-3xl p-4 space-y-1.5">
+            <div class="text-sm font-bold text-sageDark">Add to iPhone Home Screen</div>
+            <p class="text-xs text-ink/80 leading-relaxed">
+              Open this page in <strong>Safari</strong>, tap the <strong>Share</strong> button (square with arrow), then choose <strong>Add to Home Screen</strong> for a full-screen morning app experience.
+            </p>
+          </section>
+        `;
+
+        document.getElementById('btnToggleVoice').addEventListener('click', () => {
+          state.voiceEnabled = !state.voiceEnabled;
+          saveState();
+          render();
+        });
+
+        document.getElementById('btnResetProgress').addEventListener('click', () => {
+          state.completedDays = [];
+          state.selectedDay = 1;
+          saveState();
+          loadTimerForDay(1, false);
+          showToast('Progress reset');
+          render();
+        });
+      }
+
+      function renderTimerView(container) {
+        const data = getDayData(timer.dayNum);
+        if (data.isRest || !data.steps.length) {
+          container.innerHTML = `
+            <section class="bg-restBg border border-restBorder rounded-3xl p-6 text-center">
+              <div class="flex justify-center mb-2">${poseSvg('rest', 'w-20 h-20')}</div>
+              <h2 class="text-lg font-bold">Day ${data.day} is a Rest Day</h2>
+              <p class="text-xs text-muted mt-1">Select an active day from the top bar or 24-Day Plan to run the guided timer.</p>
+            </section>
+          `;
+          return;
+        }
+
+        const step = data.steps[timer.stepIndex] || data.steps[0];
+        const totalStepSec = Math.max(1, getStepDuration(step));
+        const currentRemaining = timer.remainingSec > 0 ? timer.remainingSec : totalStepSec;
+        const circumference = 2 * Math.PI * 66;
+        const offset = circumference * (1 - currentRemaining / totalStepSec);
+        const overallPct = Math.round(((timer.stepIndex + (1 - currentRemaining / totalStepSec)) / data.steps.length) * 100);
+
+        container.innerHTML = `
+          <section class="bg-surface rounded-3xl border border-black/10 p-5 shadow-sm text-center space-y-4">
+            <div class="flex items-center justify-between text-xs text-muted">
+              <span class="font-semibold text-sageDark">DAY ${data.day} · STEP ${timer.stepIndex + 1} OF ${data.steps.length}</span>
+              <span>${overallPct}%</span>
+            </div>
+
+            <div class="w-full h-2 rounded-full bg-cream overflow-hidden">
+              <div class="h-full bg-sage transition-all duration-300" style="width:${overallPct}%"></div>
+            </div>
+
+            <div class="relative w-40 h-40 mx-auto flex items-center justify-center">
+              <svg class="w-40 h-40" viewBox="0 0 160 160">
+                <circle cx="80" cy="80" r="66" fill="none" stroke="#e5ece6" stroke-width="10" />
+                <circle
+                  id="timerRing"
+                  class="ring-progress"
+                  cx="80"
+                  cy="80"
+                  r="66"
+                  fill="none"
+                  stroke="#6e8b74"
+                  stroke-width="10"
+                  stroke-linecap="round"
+                  stroke-dasharray="${circumference}"
+                  stroke-dashoffset="${offset}"
+                />
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center">
+                ${poseSvg(step.pose, 'w-12 h-12')}
+                <div id="timerClock" class="text-xl font-bold tabular-nums text-ink mt-0.5">${formatClock(currentRemaining)}</div>
+              </div>
+            </div>
+
+            <div>
+              <h2 class="text-base font-bold text-ink">${step.name}</h2>
+              <p class="text-xs text-muted mt-1 px-2">${step.cue}</p>
+            </div>
+
+            <div class="flex items-center justify-center gap-3 pt-1">
+              <button id="btnPrevStep" type="button" class="px-4 py-3 rounded-2xl bg-cream border border-black/10 text-xs font-semibold hover:bg-sageSoft/60 active:scale-95 transition">Prev</button>
+              <button id="btnPlayPause" type="button" class="px-7 py-3.5 rounded-2xl bg-sage hover:bg-sageDark text-white text-sm font-semibold shadow-sm active:scale-95 transition">
+                ${timer.running ? 'Pause' : 'Start'}
+              </button>
+              <button id="btnNextStep" type="button" class="px-4 py-3 rounded-2xl bg-cream border border-black/10 text-xs font-semibold hover:bg-sageSoft/60 active:scale-95 transition">Next</button>
+            </div>
+
+            <div class="flex items-center justify-center gap-2 pt-1">
+              <button id="btnResetTimer" type="button" class="text-xs font-medium text-muted hover:text-ink underline">Reset Session</button>
+              <span class="text-muted">·</span>
+              <button id="btnFinishNow" type="button" class="text-xs font-semibold text-sageDark hover:underline">Mark Day Complete</button>
+            </div>
+          </section>
+        `;
+
+        document.getElementById('btnPlayPause').addEventListener('click', () => {
+          if (timer.running) pauseTimer();
+          else startTimer();
+        });
+        document.getElementById('btnPrevStep').addEventListener('click', () => stepTimer(-1));
+        document.getElementById('btnNextStep').addEventListener('click', () => stepTimer(1));
+        document.getElementById('btnResetTimer').addEventListener('click', resetTimer);
+        document.getElementById('btnFinishNow').addEventListener('click', () => {
+          stopTimerInterval();
+          markDayCompleted(data.day);
+          render();
+        });
+      }
+
+      function renderNavState() {
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+          const tab = btn.getAttribute('data-nav');
+          const active = tab === state.activeTab;
+          btn.className = active
+            ? 'nav-btn flex flex-col items-center py-1.5 rounded-2xl text-sageDark font-semibold transition'
+            : 'nav-btn flex flex-col items-center py-1.5 rounded-2xl text-muted hover:text-ink transition';
+        });
+      }
+
+      function render() {
+        renderDayStrip();
+        renderNavState();
+
+        const container = document.getElementById('viewContainer');
+        if (state.activeTab === 'plan') renderPlanView(container);
+        else if (state.activeTab === 'streak') renderStreakView(container);
+        else if (state.activeTab === 'timer') renderTimerView(container);
+        else renderTodayView(container);
+      }
+
+      // =========================================================================
+      // Event Wiring & Init
+      // =========================================================================
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeTab = btn.getAttribute('data-nav');
+          saveState();
+          render();
+        });
+      });
+
+      document.getElementById('btnQuickSound').addEventListener('click', () => {
+        state.soundEnabled = !state.soundEnabled;
+        saveState();
+        showToast(state.soundEnabled ? 'Chime & voice cues enabled' : 'Sound cues muted');
+        if (state.soundEnabled) playChime();
+      });
+
+      loadTimerForDay(state.selectedDay, false);
+      render();
+    })();
+  </script>
+</body>
+</html>
